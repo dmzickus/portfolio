@@ -51,6 +51,10 @@ What makes it worth documenting is the evolution. The project started as a softw
 - **Enclosure:** A custom 3D-printed purple trapezoidal cylinder, designed in two interlocking pieces (top and base).
 - **Wiring:** No PCBs or perfboards. All components were point-to-point soldered and heavily superglued into a permanent, chaotic web to prevent shorting inside the tight case.
 
+![Pin-level wiring: DS3231 and 20x4 LCD on the I2C bus, three buttons on D2 to D4](images/wiring.svg)
+
+The diagram is drawn from the latest firmware, where the LDR dimming is switched off.
+
 ---
 
 ## Iteration History

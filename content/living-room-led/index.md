@@ -48,10 +48,12 @@ Ambient RGB LED accent lighting for the living room, controlled entirely through
 
 - **Microcontroller:** ESP8266 (NodeMCU)
 - **LED strip:** Analog RGB strip, common anode (5V shared positive rail)
-- **Wiring:** 4-pin direct connection — 5V to the strip's common anode, and each of the R, G, B pins tied directly to GPIO pins on the ESP (D7/GPIO15, D8/GPIO13, D6/GPIO12)
+- **Wiring:** 4-pin direct connection — 5V to the strip's common anode, and each of the R, G, B pins tied directly to GPIO pins on the ESP (R on D8/GPIO15, G on D7/GPIO13, B on D6/GPIO12)
 - **Power switch:** An inline switch on the 5V line, serving double duty: it lets you cut power to the strip cleanly, and — critically — it lets you drop the GPIO pins to a safe state before flashing new firmware, since the ESP8266 won't accept uploads if those pins are being driven
 
 No transistors, MOSFETs, or driver boards. The ESP's GPIO pins drive the strip directly, which works for a low-current analog strip at this scale.
+
+![Pin-level wiring: 5V to the strip's common anode through a switch, R/G/B straight to three GPIOs](images/wiring.svg)
 
 ---
 
