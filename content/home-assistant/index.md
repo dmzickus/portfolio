@@ -32,6 +32,9 @@ tags:
 - Raspberry Pi
 - YAML
 - Self-hosting
+links:
+- label: "Code: Home Assistant config"
+  url: https://github.com/dmzickus/home-assistant-config
 timeline:
 - date: 2024-08
   text: First Home Assistant setup in my dorm. A chair pressure sensor drives the desk lights, and a phone-charging

@@ -34,6 +34,9 @@ tags:
 - Cloudflare
 - Security
 - Self-hosting
+links:
+- label: "Code: homelab-ops"
+  url: https://github.com/dmzickus/homelab-ops
 timeline:
 - date: 2026-11-17
   text: First version goes live, report-only, behind Cloudflare Access with OAuth.

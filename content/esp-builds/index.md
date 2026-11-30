@@ -31,6 +31,9 @@ tags:
 - Home Assistant
 - 3D printing
 - Hardware debugging
+links:
+- label: "Code: all firmware"
+  url: https://github.com/dmzickus/embedded-projects
 timeline:
 - date: 2024-09
   text: Dorm builds. A chair pressure sensor runs the desk lights, and an overengineered RTC clock.

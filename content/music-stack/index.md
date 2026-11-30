@@ -34,6 +34,9 @@ tags:
 - Voice
 - Bash
 - Python
+links:
+- label: "Code: Compose stack"
+  url: https://github.com/dmzickus/homelab/tree/main/nas-vm/media-stack
 timeline:
 - date: 2026-11
   text: Navidrome added to the media VM with separate accounts, smart playlists and a music library next to movies

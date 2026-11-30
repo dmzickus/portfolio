@@ -35,6 +35,9 @@ tags:
 - Self-hosting
 - Automation
 - Bash
+links:
+- label: "Code: Compose stack"
+  url: https://github.com/dmzickus/homelab/tree/main/nas-vm/media-stack
 timeline:
 - date: 2026-04
   text: Jellyfin installed natively on a Raspberry Pi 5 next to OpenMediaVault.
