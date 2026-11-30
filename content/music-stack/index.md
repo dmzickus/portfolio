@@ -37,6 +37,8 @@ tags:
 links:
 - label: "Code: Compose stack"
   url: https://github.com/dmzickus/homelab/tree/main/nas-vm/media-stack
+- label: "Code: Alexa skill"
+  url: https://github.com/dmzickus/spotty-alexa-skill
 timeline:
 - date: 2026-11
   text: Navidrome added to the media VM with separate accounts, smart playlists and a music library next to movies
