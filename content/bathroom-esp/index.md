@@ -59,17 +59,7 @@ A servo-driven exhaust fan is hardware-complete and pending firmware. A VOC sens
 
 ### Wiring
 
-```
-DHT11
-  VCC  ── 3.3V
-  DATA ── D4 (GPIO2)
-  GND  ── GND
-
-Reed Switch
-  Pin A ── D3 (GPIO0)
-  Pin B ── GND
-  INPUT_PULLUP enabled — LOW = door closed, HIGH = door open
-```
+![Pin-level wiring: DHT11 on D4, reed switch on D3](images/wiring.svg)
 
 > **Boot pin note:** GPIO0 (D3) is the ESP8266 boot mode pin. The reed switch being closed (pulling GPIO0 LOW) can prevent the chip from entering flash mode. Disconnect the reed switch before re-flashing if you run into upload failures.
 
