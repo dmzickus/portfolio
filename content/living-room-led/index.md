@@ -25,6 +25,9 @@ stack:
 - MQTT
 - Home Assistant
 rank: 15
+links:
+- label: "Code: firmware"
+  url: https://github.com/dmzickus/embedded-projects/tree/main/smart-home/led_living_room_v2
 timeline:
 - date: '2025'
   text: 'Proof of concept: ESP8266 GPIO driving a common-anode strip with inverted PWM.'

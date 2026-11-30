@@ -27,6 +27,9 @@ stack:
 - MQTT
 - Home Assistant
 rank: 25
+links:
+- label: "Code: firmware"
+  url: https://github.com/dmzickus/embedded-projects/tree/main/smart-home/bathroom_mqtt_quicker_door
 timeline:
 - date: '2025'
   text: Door sensor drives the light; first version of the occupancy state machine.

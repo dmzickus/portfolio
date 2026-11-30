@@ -33,6 +33,8 @@ tags:
 links:
 - label: Privacy policy for the backup app
   url: /privacy/
+- label: "Code: Compose stack"
+  url: https://github.com/dmzickus/homelab/tree/main/nas-vm/media-stack
 timeline:
 - date: 2026-10
   text: Fresh Immich install on the media VM, one account per person. Originals on the pooled drives, thumbnails

@@ -25,6 +25,9 @@ stack:
 - Arduino
 - Oscilloscope
 rank: 30
+links:
+- label: "Code: sensor test"
+  url: https://github.com/dmzickus/embedded-projects/tree/main/experiments/ct_sensor_test
 timeline:
 - date: '2025'
   text: Burden-resistor circuit designed and checked on an oscilloscope.

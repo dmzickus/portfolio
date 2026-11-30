@@ -23,6 +23,9 @@ stack:
 - 20×4 LCD
 - 3D printing
 rank: 50
+links:
+- label: "Code: firmware"
+  url: https://github.com/dmzickus/embedded-projects/tree/main/rtc-clock
 timeline:
 - date: '2024'
   text: Brute-force date and DST math without libraries.

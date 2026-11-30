@@ -26,6 +26,9 @@ stack:
 - MQTT
 - Home Assistant
 rank: 40
+links:
+- label: "Code: firmware + HA package"
+  url: https://github.com/dmzickus/embedded-projects/tree/main/smart-home/egg_timer_proto
 timeline:
 - date: '2025'
   text: LCD prototype nails the timer logic and controls.

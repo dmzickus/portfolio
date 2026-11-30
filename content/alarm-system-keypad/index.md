@@ -25,6 +25,9 @@ stack:
 - MQTT
 - Home Assistant
 rank: 20
+links:
+- label: "Code: firmware"
+  url: https://github.com/dmzickus/embedded-projects/tree/main/smart-home/alarm_panel
 timeline:
 - date: '2025'
   text: Matrix keypad version works, but eats seven GPIO pins.

@@ -35,6 +35,11 @@ tags:
 - Cloudflare
 - Raspberry Pi
 - Self-hosting
+links:
+- label: "Code: homelab configs"
+  url: https://github.com/dmzickus/homelab
+- label: "Code: Home Assistant config"
+  url: https://github.com/dmzickus/home-assistant-config
 timeline:
 - date: 2026-04
   text: First Raspberry Pi 5 arrives and becomes a NAS running OpenMediaVault and Samba, with Tailscale for remote
