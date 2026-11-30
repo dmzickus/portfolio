@@ -53,6 +53,11 @@ The hardware came together in two distinct phases: an initial LCD-based prototyp
 - **Output:** Passive buzzer — distinct tones for increment, decrement, start, stop, reset, and finish
 - **Enclosure:** Planned as a 3D-printed egg shape — CAD was started, never finished
 
+
+The timer went through a few different displays. This is the wiring for the ESP32 prototype with a 16x2 LCD, the version whose code survived:
+
+![Pin-level wiring: rotary encoder, 16x2 I2C LCD and buzzer on an ESP32](images/wiring.svg)
+
 ---
 
 ## Firmware — What Existed
