@@ -54,6 +54,12 @@ This project was an educational exercise in electronics and microcontroller prog
 
 The hardware evolved significantly to accommodate microcontroller limitations. Initially relying on 7 distinct GPIO pins for a standard matrix keypad, the system was redesigned to utilize resistor math, allowing the entire keypad to be read through a single analog pin.
 
+### Wiring
+
+The final ESP32 version, with pins taken from the firmware:
+
+![Pin-level wiring: analog keypad, reed switch, three LEDs and a buzzer on an ESP32](images/wiring.svg)
+
 ---
 
 ## Iteration History
