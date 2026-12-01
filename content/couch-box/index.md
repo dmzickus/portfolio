@@ -18,6 +18,7 @@ stack:
 - Bazzite Linux
 - RetroDECK / ES-DE
 - Wine / umu
+- gamescope
 - NFS
 - Samba
 - VirusTotal API
@@ -35,6 +36,9 @@ tags:
 - Bash
 - Python
 - Self-hosting
+links:
+- label: "Code: phone controller scripts"
+  url: https://github.com/dmzickus/homelab/tree/main/couchbox/phone-pads
 timeline:
 - date: 2026-10
   text: A Dell OptiPlex mini PC becomes the couch box. Bazzite boots straight into a controller-driven menu; the
@@ -52,12 +56,22 @@ timeline:
   text: The couch box joins the ops agent's daily check, including items held for review or quarantined.
 - date: 2026-12
   text: Move the box onto the isolated VLAN and replace the default allow-all Tailscale policy with ACLs.
+- date: 2026-12
+  text: Phones work as controllers. Android player slots run headless and scale up as people join, up to four.
 ---
 The apartment wanted one box under the TV for retro games and party games that anyone could use with a controller. It shouldn't need a keyboard or someone technical. The interesting part turned out to be getting games *onto* it safely.
 
 ## The box
 
 A roommate's Dell OptiPlex runs **Bazzite** and auto-boots into **ES-DE** through RetroDECK. The game library lives on the NAS and is mounted **read-only over NFS**, so the box can't change or delete the library. It mixes Xbox, 8BitDo and Switch Pro controllers. Alexa can switch the TV to it ("Game Box"), and I maintain it over Tailscale. PC games run through Wine/umu from a small per-game launch file. A local copy is never deleted automatically when a game leaves the NAS.
+
+## Phones as controllers
+
+There are never enough controllers, so any phone on the apartment Wi-Fi can be one. iPhones use VGamepad, which has a Linux server I run as a systemd user service. Its Android app crashed on launch on my phone, so Android uses the open-source VirtualGamePad instead.
+
+VirtualGamePad's Linux server is a desktop app: one window, one "start server" button, one virtual gamepad per instance, and a random port each launch. To keep it off the TV, each player slot runs inside its own **headless gamescope** session, and a script clicks the button with `xdotool`. Each slot gets its own config copy with a fixed port, where the last digit is the player number. A small watcher always keeps one free slot open. When someone connects to the newest slot, it starts the next one, and empty extras shut down after two minutes. The box's firewall only lets those ports in from the LAN.
+
+It works, but a touchscreen is no real controller. The app polls the screen on a timer, and at its default 80 ms, quick taps fell between sends. Dropping it to 20 ms fixed most of that. Phones are best for party games, menus and an extra player.
 
 ## The untrusted-file pipeline
 
