@@ -46,6 +46,9 @@ timeline:
 - date: 2026-12
   text: Found its RC-5 remote codes with a Flipper Zero and wired an ESP32 into the IR receiver, so Home Assistant can
     change the volume, mute and put it in standby.
+- date: 2026-12
+  text: Got source select and wake working (the receiver wants those keys held), switched volume to calibrated holds
+    so it lands exactly, and made the ESP the power and volume control of the Music Assistant player.
 ---
 I went to a thrift store and saw a black receiver on a shelf with a $10 sticker. It turned out to be a **Magnavox MFX 450**, a 5.1 receiver from around 2000 with Dolby Digital and DTS. It has no HDMI, but it does have optical and coax inputs, and that's all a TV needs.
 
@@ -69,7 +72,7 @@ Next to it was a set of four speakers for $40, which turned out to be two pairs:
 - **Surround off means downmix.** With surround off, the receiver folds even 5.1 into the two fronts, so there's no single setting that does both "stereo music" and "5.1 movies."
 - **Don't max an old amp.** I turned it all the way up once and it shut itself off. That was the protection circuit, not a crash. Everything survived.
 
-## Making it smart (in progress)
+## Making it smart
 
 The first goal was music from Home Assistant. Music Assistant found the Roku TV as an **AirPlay** player, but nothing played until I set the TV's AirPlay to require a password and gave Music Assistant that password; with the on-screen code option it just refused the connection. Then the catch: the TV sends a **fixed level** over optical, so AirPlay volume did nothing. Volume has to come from the receiver itself.
 
@@ -79,10 +82,21 @@ The receiver turned out to be a rebadged Philips, and the Philips service manual
 - **Wiring:** two wires soldered to the IR receiver's signal and ground pins. An ESP32 pulls the signal line low through a 1 kΩ resistor to inject the codes directly, with no IR LED.
 - **Firmware:** ESPHome, after my first ESP32 turned out to have bad flash and refused to boot anything. Home Assistant gets a power switch, a 0-50 volume slider, mute and a source picker.
 
-Volume, mute and standby work. **Source select doesn't yet:** the receiver takes the exact same codes from the Flipper but ignores them from the ESP, even with repeated frames and both toggle-bit values. The ESP now has a second pin listening on the same line, so the next step is to capture what the Flipper actually sends and replay it.
+Volume, mute and standby worked right away. Source select didn't: the receiver took the same codes from the Flipper but ignored them from the ESP. A second ESP pin listening on the same line sorted it out. The Flipper keeps sending the frame for as long as the button is down, and the receiver only switches inputs after about half a second of that, so a short burst from the ESP did nothing. Holding it for 7 frames works every time, from standby too.
+
+## Getting the volume exact
+
+The receiver never reports its volume, so the ESP has to count every step, and that's where it got fiddly:
+
+- **Toggle bit.** Real remotes flip one bit of the RC-5 frame on every new press, and repeated frames with the same bit mean "held." I copied that, so two quick presses can't look like one long one.
+- **Fast taps get dropped.** Sending separate presses much faster than one every 0.4 s lost the odd step. The sniffer showed every frame arriving clean on the wire, and the Flipper drops taps too if I press it fast, so it's the receiver's limit, not the signal.
+- **Holds don't.** Holding volume moves one step, waits about half a second, then one step per frame, so N steps is a hold of N + 4 frames. I checked it at several sizes and it landed exactly every time. Now every volume change is one hold, and a 15-step change takes about 2 seconds.
+- **Re-anchoring.** Whenever the ESP wakes the receiver, it holds the volume down to 0 and back up to where it should be, so any drift can't last past one session.
+
+The ESP is now the power and volume control of the **Living Room Speakers** player in Music Assistant: starting music wakes the receiver on the TV input, the player's volume slider moves the receiver, and turning it off puts the receiver in standby.
 
 ## Next
 
-- Capture and replay the source-select codes, so Home Assistant can wake the receiver and switch it to the TV input on its own.
-- Combine the AirPlay player and the receiver controls into one "Living Room Speakers" player, then voice control.
+- Test music end to end once the speakers are back on, then voice control.
+- Decide what the TV's own speakers should do when the receiver is off.
 - A center speaker for clearer dialogue, and a powered sub.
