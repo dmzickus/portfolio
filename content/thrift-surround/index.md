@@ -19,13 +19,20 @@ stack:
 - Nordmende SP-600 speakers
 - Optical (Toslink)
 - Roku TV
+- ESP32
+- ESPHome
+- Music Assistant
 tags:
 - Hardware debugging
 - Rotary encoder
 - Home Assistant
+- ESP32
+- Automation
 links:
 - label: "Notes: settings and wiring"
   url: https://github.com/dmzickus/homelab/tree/main/living-room-audio
+- label: "Code: ESP32 receiver control"
+  url: https://github.com/dmzickus/embedded-projects/tree/main/smart-home/mfx450_remote
 timeline:
 - date: 2026-12
   text: Bought a Magnavox MFX 450 receiver ($10) and four vintage speakers ($40) at a thrift store, after testing the
@@ -33,6 +40,12 @@ timeline:
 - date: 2026-12
   text: Cleaned the dead volume knob, calibrated levels with a phone SPL meter, and got Dolby Digital 5.1 from the TV
     over optical.
+- date: 2026-12
+  text: Added it to Music Assistant as an AirPlay player through the Roku TV, then found the TV's optical output ignores
+    AirPlay volume.
+- date: 2026-12
+  text: Found its RC-5 remote codes with a Flipper Zero and wired an ESP32 into the IR receiver, so Home Assistant can
+    change the volume, mute and put it in standby.
 ---
 I went to a thrift store and saw a black receiver on a shelf with a $10 sticker. It turned out to be a **Magnavox MFX 450**, a 5.1 receiver from around 2000 with Dolby Digital and DTS. It has no HDMI, but it does have optical and coax inputs, and that's all a TV needs.
 
@@ -56,8 +69,20 @@ Next to it was a set of four speakers for $40, which turned out to be two pairs:
 - **Surround off means downmix.** With surround off, the receiver folds even 5.1 into the two fronts, so there's no single setting that does both "stereo music" and "5.1 movies."
 - **Don't max an old amp.** I turned it all the way up once and it shut itself off. That was the protection circuit, not a crash. Everything survived.
 
+## Making it smart (in progress)
+
+The first goal was music from Home Assistant. Music Assistant found the Roku TV as an **AirPlay** player, but nothing played until I set the TV's AirPlay to require a password and gave Music Assistant that password; with the on-screen code option it just refused the connection. Then the catch: the TV sends a **fixed level** over optical, so AirPlay volume did nothing. Volume has to come from the receiver itself.
+
+The receiver turned out to be a rebadged Philips, and the Philips service manual showed what's behind the front panel: a single microcontroller reading the buttons, the volume and source encoders, and an **RC-5** infrared receiver. I tried emulating the volume encoder first, but its common pin sat around 2.5 V instead of ground, which a multimeter couldn't explain. The IR line was cleaner, so I went that way instead.
+
+- **Codes:** with no original remote, I guessed standard RC-5 addresses on a Flipper Zero until the receiver answered: volume and mute on system 16, standby on system 17, and "select source" (command 63) on the TV and CD systems, which also wakes it up.
+- **Wiring:** two wires soldered to the IR receiver's signal and ground pins. An ESP32 pulls the signal line low through a 1 kΩ resistor to inject the codes directly, with no IR LED.
+- **Firmware:** ESPHome, after my first ESP32 turned out to have bad flash and refused to boot anything. Home Assistant gets a power switch, a 0-50 volume slider, mute and a source picker.
+
+Volume, mute and standby work. **Source select doesn't yet:** the receiver takes the exact same codes from the Flipper but ignores them from the ESP, even with repeated frames and both toggle-bit values. The ESP now has a second pin listening on the same line, so the next step is to capture what the Flipper actually sends and replay it.
+
 ## Next
 
-- An ESP32 inside the receiver to press the front-panel buttons and emulate the volume and source encoders, so Home Assistant and Alexa can switch modes ("movie mode" / "music mode") without IR.
+- Capture and replay the source-select codes, so Home Assistant can wake the receiver and switch it to the TV input on its own.
+- Combine the AirPlay player and the receiver controls into one "Living Room Speakers" player, then voice control.
 - A center speaker for clearer dialogue, and a powered sub.
-- Adding it as a Music Assistant player, probably through AirPlay to the TV.
