@@ -103,7 +103,7 @@ The ESP is now the power and volume control of the **Living Room Speakers** play
 
 ## Does it actually work?
 
-With the receiver in standby, I played a Spotify track on Living Room Speakers. The receiver woke on the TV input right away and music started about 4 seconds later. Because of the re-anchoring, it starts at volume 0 and climbs back to the set level by about 11 seconds. I'd planned to fix that, but in practice it just sounds like a fade-in and I didn't notice it. The TV's own speakers stay silent while it plays, so nothing needs muting.
+With the receiver in standby, I played a Spotify track on Living Room Speakers. The receiver woke on the TV input right away and music started about 4 seconds later. Because of the re-anchoring, it starts at volume 0 and climbs back to the set level by about 11 seconds. In practice it sounded like a fade-in, though it started to bug me once I used it every day, so I moved the re-anchoring to when it turns off (below). The TV's own speakers stay silent while it plays, so nothing needs muting.
 
 The player is now exposed to Alexa, so "turn on Living Room Speakers" and volume commands go through the same path. Announcements play at whatever the current volume is. Raising and restoring it would mean two slow volume holds for a few seconds of speech.
 
@@ -113,7 +113,8 @@ A week of actually using it turned up a list of small annoyances, so I fixed the
 
 - **Alexa plays on the speakers.** When the living room Echo starts Spotify, Home Assistant moves it to the receiver through Spotify Connect, turning the receiver on first if needed. It still starts on the Echo for a second or two before it moves over, which only a custom Alexa skill could fix.
 - **Volume as a percentage.** The receiver trips its protection somewhere above 40, so there's a **Max Volume** (35) that nothing can go past, and Alexa, Music Assistant and the Spotify app all treat 100% as that cap. They share one volume on the player, so they have to use the same scale.
-- **A default level.** Waking from standby always lands on volume 15, whatever it was left at.
+- **A default level.** Waking from standby always lands on volume 15. The volume re-anchoring now happens while the receiver is turning off, so music starts at the right level instead of sweeping up from 0.
+- **Sliders that keep up.** Dragging the Spotify volume slider used to queue up a hold per tick and fall behind. Now the ESP just heads for the latest value.
 - **Standby on its own.** After 15 minutes with nothing playing and the TV off, the receiver goes back to standby.
 - **Mute means pause for music.** "Mute" pauses whatever's playing and "unmute" resumes it. For TV and movies it drops the volume to 0 and puts it back, since the receiver's own mute button only toggles and I can't read which state it's in.
 
