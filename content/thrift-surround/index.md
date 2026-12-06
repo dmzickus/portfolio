@@ -52,6 +52,9 @@ timeline:
 - date: 2026-12
   text: Tested Spotify through Music Assistant end to end from standby, then exposed the player to Alexa and set
     announcements to keep the current volume.
+- date: 2026-12
+  text: Made the living room Echo hand Spotify to the receiver, added a wake volume, a 15-minute idle standby, a
+    volume cap, mute that pauses music, and Spotify app volume control.
 ---
 I went to a thrift store and saw a black receiver on a shelf with a $10 sticker. It turned out to be a **Magnavox MFX 450**, a 5.1 receiver from around 2000 with Dolby Digital and DTS. It has no HDMI, but it does have optical and coax inputs, and that's all a TV needs.
 
@@ -104,8 +107,19 @@ With the receiver in standby, I played a Spotify track on Living Room Speakers. 
 
 The player is now exposed to Alexa, so "turn on Living Room Speakers" and volume commands go through the same path. Announcements play at whatever the current volume is. Raising and restoring it would mean two slow volume holds for a few seconds of speech.
 
-The one gap left: if someone uses the front panel or the Flipper, Home Assistant can't tell, so its power and volume state stay wrong until the next command or resync.
+## Living with it
+
+A week of actually using it turned up a list of small annoyances, so I fixed them one at a time:
+
+- **Alexa plays on the speakers.** When the living room Echo starts Spotify, Home Assistant moves it to the receiver through Spotify Connect, turning the receiver on first if needed. It still starts on the Echo for a second or two before it moves over, which only a custom Alexa skill could fix.
+- **Volume as a percentage.** The receiver trips its protection somewhere above 40, so there's a **Max Volume** (35) that nothing can go past, and Alexa, Music Assistant and the Spotify app all treat 100% as that cap. They share one volume on the player, so they have to use the same scale.
+- **A default level.** Waking from standby always lands on volume 15, whatever it was left at.
+- **Standby on its own.** After 15 minutes with nothing playing and the TV off, the receiver goes back to standby.
+- **Mute means pause for music.** "Mute" pauses whatever's playing and "unmute" resumes it. For TV and movies it drops the volume to 0 and puts it back, since the receiver's own mute button only toggles and I can't read which state it's in.
+
+Two things are still rough. If someone uses the front panel or the Flipper, Home Assistant can't tell, so its power and volume state stay wrong until the next command or resync. And one morning nothing would respond at all: the receiver's front-panel chip had locked up and ignored every remote, which a power cycle fixed.
 
 ## Next
 
 - A center speaker for clearer dialogue, and a powered sub.
+- An Alexa skill that sends music straight to the speakers, so it never starts on the Echo.
