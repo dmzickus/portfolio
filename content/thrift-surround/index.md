@@ -49,6 +49,9 @@ timeline:
 - date: 2026-12
   text: Got source select and wake working (the receiver wants those keys held), switched volume to calibrated holds
     so it lands exactly, and made the ESP the power and volume control of the Music Assistant player.
+- date: 2026-12
+  text: Tested Spotify through Music Assistant end to end from standby, then exposed the player to Alexa and set
+    announcements to keep the current volume.
 ---
 I went to a thrift store and saw a black receiver on a shelf with a $10 sticker. It turned out to be a **Magnavox MFX 450**, a 5.1 receiver from around 2000 with Dolby Digital and DTS. It has no HDMI, but it does have optical and coax inputs, and that's all a TV needs.
 
@@ -95,8 +98,14 @@ The receiver never reports its volume, so the ESP has to count every step, and t
 
 The ESP is now the power and volume control of the **Living Room Speakers** player in Music Assistant: starting music wakes the receiver on the TV input, the player's volume slider moves the receiver, and turning it off puts the receiver in standby.
 
+## Does it actually work?
+
+With the receiver in standby, I played a Spotify track on Living Room Speakers. The receiver woke on the TV input right away and music started about 4 seconds later. Because of the re-anchoring, it starts at volume 0 and climbs back to the set level by about 11 seconds. I'd planned to fix that, but in practice it just sounds like a fade-in and I didn't notice it. The TV's own speakers stay silent while it plays, so nothing needs muting.
+
+The player is now exposed to Alexa, so "turn on Living Room Speakers" and volume commands go through the same path. Announcements play at whatever the current volume is. Raising and restoring it would mean two slow volume holds for a few seconds of speech.
+
+The one gap left: if someone uses the front panel or the Flipper, Home Assistant can't tell, so its power and volume state stay wrong until the next command or resync.
+
 ## Next
 
-- Test music end to end once the speakers are back on, then voice control.
-- Decide what the TV's own speakers should do when the receiver is off.
 - A center speaker for clearer dialogue, and a powered sub.
