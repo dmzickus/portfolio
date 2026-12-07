@@ -55,6 +55,9 @@ timeline:
 - date: 2026-12
   text: Made the living room Echo hand Spotify to the receiver, added a wake volume, a 15-minute idle standby, a
     volume cap, mute that pauses music, and Spotify app volume control.
+- date: 2026-12
+  text: Made the Roku TV remote control the receiver's volume and mute, live while a key is held, and added a
+    confirm-to-enable override for the volume cap.
 ---
 I went to a thrift store and saw a black receiver on a shelf with a $10 sticker. It turned out to be a **Magnavox MFX 450**, a 5.1 receiver from around 2000 with Dolby Digital and DTS. It has no HDMI, but it does have optical and coax inputs, and that's all a TV needs.
 
@@ -119,6 +122,14 @@ A week of actually using it turned up a list of small annoyances, so I fixed the
 - **Mute means pause for music.** "Mute" pauses whatever's playing and "unmute" resumes it. For TV and movies it drops the volume to 0 and puts it back, since the receiver's own mute button only toggles and I can't read which state it's in.
 
 Two things are still rough. If someone uses the front panel or the Flipper, Home Assistant can't tell, so its power and volume state stay wrong until the next command or resync. And one morning nothing would respond at all: the receiver's front-panel chip had locked up and ignored every remote, which a power cycle fixed.
+
+## The TV remote
+
+The TV's Roku remote should have been the obvious volume control, but it only talks to the TV, and the TV's optical output is fixed level. It turned out the Roku remote is plain IR, and pointed at the TV it also reaches the receiver's IR window, so the ESP's sniffer on that line could already see it. It just ignored anything that wasn't RC-5.
+
+Teaching it Roku's codes was quick. Holding a key was the hard part. My first version counted the frames and sent the change once you let go, which felt broken. Holding a key, the Roku resends its frame about every 108 ms and marks the repeats with an extra bit, and between frames there's roughly 40 ms of silence. An RC-5 frame takes 25 ms, so the ESP now slips one into each gap. The receiver sees what looks like its own remote held down and ramps the volume while I hold, the same as it would for its own remote. It also fixed a bug I didn't know I had: the sniffer's idle timeout was shorter than the start of a Roku frame, so it had been chopping every one off.
+
+The remote stops at the same 35 cap as everything else. For the rare time that isn't enough, there's an override switch in Home Assistant, behind a confirmation, that raises the cap to 40 and turns itself off when the receiver goes to standby.
 
 ## Next
 
