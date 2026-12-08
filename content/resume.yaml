@@ -32,7 +32,7 @@ skills:
     items: [React, Node / Express, Prisma, PostgreSQL + pgvector, MySQL, Auth0, REST APIs]
     focus: [fullstack]
   - label: Embedded
-    items: [ESP32 / ESP8266, Arduino, ESP-NOW, Raspberry Pi, MQTT, Zigbee, Home Assistant, KiCad, 3D printing]
+    items: [ESP32 / ESP8266, Arduino, Raspberry Pi, MQTT, Zigbee, Home Assistant, KiCad, 3D printing]
     focus: [embedded]
 
 projects:
@@ -68,7 +68,7 @@ projects:
     focus: [embedded]
     bullets:
       - Wrote C++ firmware for more than ten ESP devices on a self-hosted MQTT broker, including an alarm keypad that reads seven keys through one ADC pin using a resistor ladder.
-      - Built push-to-flash OTA for ESP-NOW devices: GitHub Actions compiles the firmware and Home Assistant pulls and flashes it over the mesh, so a git push updates a device without exposing the home network.
+      - Built push-to-flash OTA: GitHub Actions compiles ESP32 firmware and Home Assistant flashes it over an ESP-NOW mesh.
       - Run Home Assistant across Zigbee, MQTT and Matter; built a light-effects engine that restores each room afterwards.
   - name: AMSA Eagle Eye
     when: 2023 – 2024
