@@ -7,7 +7,7 @@ icon: 🔌
 highlights:
 - Ten-plus custom ESP devices
 - Each one taught a specific lesson
-- ESP-NOW gateway rewrite planned
+- ESP-NOW rewrite under way
 status: dormant
 area: embedded
 rank: 2
@@ -49,6 +49,9 @@ timeline:
   text: Most of the fleet is offline. The light knob is getting MQTT OTA updates as the template for the rewrite.
 - date: 2027
   text: ESP-NOW rewrite. Devices talk to one gateway instead of Wi-Fi, with OTA updates and shared firmware.
+- date: 2026-12
+  text: The rewrite started. The light knob is the first ESP-NOW node, and a git push now [flashes it over the
+    air](/mesh-ota/).
 ---
 These are the custom devices around the apartment. Most of them are **offline right now**. Breadboards came apart, people moved rooms, and Alexa made a couple of them redundant. The write-ups stay up because each one taught me something I still use.
 
@@ -79,4 +82,4 @@ These are the custom devices around the apartment. Most of them are **offline ri
 
 ## The rewrite
 
-The fleet's real problem is Wi-Fi. A dozen ESPs on a crowded network drop off, reconnect slowly, and need a USB cable for every firmware change. The plan is to rebuild around **ESP-NOW**: devices talk to one gateway, the gateway bridges to MQTT, and every device gets OTA updates and shared firmware. A roommate is building a similar gateway, and the light knob is the first device getting MQTT-based OTA as a test.
+The fleet's real problem is Wi-Fi. A dozen ESPs on a crowded network drop off, reconnect slowly, and need a USB cable for every firmware change. The plan is to rebuild around **ESP-NOW**: devices talk to one gateway, the gateway bridges to MQTT, and every device gets OTA updates and shared firmware. A roommate built that gateway, and as of December 2026 the [light knob](/smart-switch-mount/) runs on it as the template for the rest: shared packet format, redundant sends, and updates that ship with a git push through [GitHub Actions and Home Assistant](/mesh-ota/).
