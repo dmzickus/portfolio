@@ -68,7 +68,7 @@ projects:
     focus: [embedded]
     bullets:
       - Wrote C++ firmware for more than ten ESP devices on a self-hosted MQTT broker, including an alarm keypad that reads seven keys through one ADC pin using a resistor ladder.
-      - Built push-to-flash OTA: GitHub Actions compiles ESP32 firmware and Home Assistant flashes it over an ESP-NOW mesh.
+      - Built push-to-flash OTA: CI builds ESP32 firmware and Home Assistant flashes it over ESP-NOW.
       - Run Home Assistant across Zigbee, MQTT and Matter; built a light-effects engine that restores each room afterwards.
   - name: AMSA Eagle Eye
     when: 2023 – 2024
