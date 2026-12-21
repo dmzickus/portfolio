@@ -1,0 +1,83 @@
+---
+title: Caretaker, an AI that fixes Home Assistant but asks first
+short_title: Caretaker for Home Assistant
+summary: A Home Assistant app that looks over a setup, finds what's broken and proposes a plan. Nothing changes
+  until the owner approves it; every step is backed up, checked, and undone if the check fails.
+icon: 🛡️
+highlights:
+- Plans fixes and safe updates, owner approves
+- Backup, verify and undo on every step
+- The AI only sees placeholders, never real names or IPs
+status: building
+area: software
+rank: 1
+started: 2026-12
+role: Solo; product, add-on, server and agent design
+stack:
+- Python
+- Home Assistant add-on
+- Cloudflare Workers
+- Gemini / Claude APIs
+- Resend
+focus:
+- fullstack
+- infra
+tags:
+- Home Assistant
+- Python
+- Automation
+- Cloudflare
+- Self-hosting
+links:
+- { label: Website, url: "https://check.spotty-connection.fun" }
+- { label: Repository, url: "https://github.com/dmzickus/ha-healthcheck" }
+timeline:
+- date: 2026-12
+  text: Started as a free health check for Home Assistant and a breaking-change matcher for each release.
+- date: 2026-12
+  text: Turned the paid tier into an agent that plans fixes and safe updates the owner approves, with backup, verify and undo. First approved change ran on my own install.
+---
+
+Home Assistant breaks quietly. A device falls off the network, an update changes an integration, and you
+find out weeks later when an automation doesn't fire. Since Home Assistant 2026.12 you can point an AI app
+at it and let it change things directly, but those changes happen without asking first. I wanted the
+careful version: something that does the investigating and the busywork, but shows me exactly what it wants
+to change and can put it back.
+
+## How it works
+
+Caretaker is a Home Assistant app (add-on) plus a small server on Cloudflare Workers.
+
+1. **Investigate.** The agent runs inside the app and uses read-only tools: integrations, unavailable
+   entities grouped by integration, logs, history, what uses an entity, pending updates.
+2. **Plan.** A model on the server turns what it read into a plan. Each step is a typed tool call with a
+   reason, a risk level, and a preview of exactly what changes (a diff for automations, scripts and
+   dashboard views). Things it can't fix, like a device that's unplugged, go in a "needs you" list.
+3. **Approve.** The owner approves the whole plan, one step at a time, or stops it.
+4. **Execute.** A backup comes first for anything medium-risk. Each step is re-checked right before it
+   runs and verified after; if the check fails, that step is undone and the plan stops. Reversible steps
+   keep an Undo button.
+
+The model never sees real names or addresses. Before anything leaves the house, people's names (taken from
+Home Assistant's own person list), IPs, emails, MACs and URLs become placeholders like `<person1>` and
+`<ip2>`. The lookup table stays in the app, which swaps real values back in only when an approved step runs.
+
+On top of the loop: **safe updates** (each release's breaking changes matched against this install's config,
+fixes first, then the update with a backup and a health comparison afterwards), **hourly problem checks**
+that prepare a plan when something newly breaks, and a **chat** for questions and custom builds.
+
+## What went wrong / what I learned
+
+- The first live run found the Roomba problem and ignored the dead entities entirely. Cheap models skip
+  parts of a request, so the app now merges its own rule-based checks into every plan.
+- Bigger models on the free tier were too slow for an interactive loop and timed out, so the default stays
+  on a fast model and a stronger one is opt-in.
+- A headless-browser click-through caught a real bug: the same person's name in two capitalizations got two
+  placeholders, so a plan could target `light.Dylan_s_lamp` instead of `light.dylan_s_lamp`. Now there's one
+  placeholder per person and the case is restored from context.
+- One apostrophe in the page's text broke every button. There's now a test that the page's script parses.
+
+## Next
+
+- Paid AI and payments, then a beta on the Home Assistant forum
+- A dashboard card through HACS

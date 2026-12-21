@@ -36,6 +36,13 @@ skills:
     focus: [embedded]
 
 projects:
+  - name: Caretaker for Home Assistant
+    url: https://dylanzickus.com/caretaker/
+    when: Dec 2026 – present
+    sub: Python, Cloudflare Workers, LLM agents
+    focus: [fullstack, infra]
+    bullets:
+      - Built an AI agent that plans Home Assistant fixes and safe updates for owner approval, then backs up, verifies and undoes failed steps; names and IPs reach the model only as reversible placeholders.
   - name: Homelab ops agent
     url: https://dylanzickus.com/ops-agent/
     when: Nov 2026 – present
@@ -70,12 +77,6 @@ projects:
       - Wrote C++ firmware for more than ten ESP devices on a self-hosted MQTT broker, including an alarm keypad that reads seven keys through one ADC pin using a resistor ladder.
       - Built push-to-flash OTA: CI builds ESP32 firmware and Home Assistant flashes it over ESP-NOW.
       - Run Home Assistant across Zigbee, MQTT and Matter; built a light-effects engine that restores each room afterwards.
-  - name: AMSA Eagle Eye
-    when: 2023 – 2024
-    sub: Full-stack developer, team of eight
-    focus: [fullstack, embedded]
-    bullets:
-      - Built an RFID class-attendance system with a PHP/SQL back end, Arduino reader firmware in C, and a Swift app, hosted on AWS with MySQL.
 
 experience: []
 
