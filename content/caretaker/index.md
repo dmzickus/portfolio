@@ -36,6 +36,10 @@ timeline:
   text: Started as a free health check for Home Assistant and a breaking-change matcher for each release.
 - date: 2026-12
   text: Turned the paid tier into an agent that plans fixes and safe updates the owner approves, with backup, verify and undo. First approved change ran on my own install.
+- date: 2026-12
+  text: Opened a free beta on the Home Assistant forum.
+- date: 2026-12
+  text: Update checks now cover custom integrations and dashboard cards, each marked Safe, Read this first or Wait.
 ---
 
 Home Assistant breaks quietly. A device falls off the network, an update changes an integration, and you
@@ -66,8 +70,20 @@ On top of the loop: **safe updates** (each release's breaking changes matched ag
 fixes first, then the update with a backup and a health comparison afterwards), **hourly problem checks**
 that prepare a plan when something newly breaks, and a **chat** for questions and custom builds.
 
+**Custom integrations and cards** get their own check, and it's free: each waiting update is marked Safe, Read this
+first or Wait, with the reason. Plain code decides, on the owner's machine. It reads the notes of every version in
+between, and they can only make a verdict stricter, so a project can't talk its way to Safe. AI writes one sentence
+about what changed, once per version, in a public list that everyone downloads whole. That way the check never has to
+say which projects someone has.
+
 ## What went wrong / what I learned
 
+- My first rules for custom updates called two real ones Safe that weren't: their notes said "make sure to" do
+  something first. That only showed up when the notes were read by hand. Both are tests now.
+- Home Assistant hands over the notes of the last five releases at most. Further behind than that, it quietly gives only
+  the newest, so the check treats the gap as something to read, not as Safe.
+- Updating a custom integration could never have worked: Home Assistant refuses a built-in backup for those. Now a full
+  backup runs first.
 - The first live run found the Roomba problem and ignored the dead entities entirely. Cheap models skip
   parts of a request, so the app now merges its own rule-based checks into every plan.
 - Bigger models on the free tier were too slow for an interactive loop and timed out, so the default stays
@@ -79,5 +95,6 @@ that prepare a plan when something newly breaks, and a **chat** for questions an
 
 ## Next
 
-- Paid AI and payments, then a beta on the Home Assistant forum
+- The same check for apps, ESPHome devices and device firmware
+- Payments, once the beta has shown it works
 - A dashboard card through HACS
