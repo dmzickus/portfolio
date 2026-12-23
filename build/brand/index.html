@@ -83,6 +83,7 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--rul
 .tile { border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: var(--raised); display: flex; flex-direction: column; }
 .tile .stage { flex: 1; display: grid; place-items: center; padding: clamp(1.25rem, 3vw, 2rem); min-height: 11rem; }
 .tile .stage img { max-height: 13rem; width: auto; }
+.cast .body { padding: 1rem; flex: 1; } .cast .stage { height: 15rem; flex: none; padding: .75rem; } .tile.sub .stage.on-dark:has(img[src*="cast-watt"]) img { max-height: 15rem; } .cast .body p { margin: 0; }
 .tile .cap { display: flex; justify-content: space-between; gap: .75rem; align-items: center; padding: .7rem 1rem; border-top: 1px solid var(--rule); }
 .tile .cap a { font: 500 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
 .on-dark { background: var(--surface); } .on-navy { background: var(--navy); } .on-paper { background: var(--paper); }
@@ -220,7 +221,7 @@ footer p { margin: 0; color: var(--muted); font-size: .9rem; }
   <ul class="toc">
     <li><a href="#lore">00 The name</a></li><li><a href="#mark">01 The mark</a></li><li><a href="#logos">02 Logos</a></li><li><a href="#sub">03 Sub-brands</a></li>
     <li><a href="#badge">04 Badge</a></li><li><a href="#color">05 Color</a></li><li><a href="#type">06 Type</a></li>
-    <li><a href="#motion">07 Motion</a></li><li><a href="#icons">08 Icons</a></li><li><a href="#voice">09 Voice</a></li><li><a href="#modes">10 Two modes</a></li><li><a href="#series">11 Series</a></li>
+    <li><a href="#motion">07 Motion</a></li><li><a href="#icons">08 Icons</a></li><li><a href="#voice">09 Voice</a></li><li><a href="#modes">10 Two modes</a></li><li><a href="#series">11 Series</a></li><li><a href="#cast">12 The cast</a></li>
   </ul>
 </nav>
 
@@ -399,6 +400,18 @@ footer p { margin: 0; color: var(--muted); font-size: .9rem; }
     <div class="tile sub"><div class="stage on-dark"><img src="assets/series-the-dud.svg" alt="The Dud series sign" style="max-height:none;width:100%"></div><div class="cap"><span style="color:#d9483b">The Dud</span><span class="label">Fixes · #D9483B</span><a href="assets/series-the-dud.svg" download>SVG</a></div></div>
     <div class="tile sub"><div class="stage on-dark"><img src="assets/series-intermission.svg" alt="Intermission series sign" style="max-height:none;width:100%"></div><div class="cap"><span style="color:#9be07a">Intermission</span><span class="label">Tips · #9BE07A</span><a href="assets/series-intermission.svg" download>SVG</a></div></div>
   </div>
+</div></section>
+<section id="cast"><div class="wrap">
+  <div class="sec-head"><span class="reel">12</span><h2>The cast</h2>
+    <p>The logo has a dot and some dead bulbs, so the dot got legs. These four act out the videos.</p></div>
+  <div class="tile" style="margin-bottom:1rem"><div class="stage on-dark"><img src="assets/cast-group.svg" alt="Watt, Dud, Spotty and Ping standing in a row" style="max-height:none;width:100%"></div></div>
+  <div class="grid g4 cast">
+    <div class="tile sub"><div class="stage on-dark"><img src="assets/cast-watt.svg" alt="Watt, the lead"></div><div class="body"><p>The lit dot of the logo, wearing his own Wi-Fi. He acts everything out and never says a word.</p></div><div class="cap"><span style="color:#f6ad55">Watt</span><span class="label">The lead</span><a href="assets/cast-watt.svg" download>SVG</a></div></div>
+    <div class="tile sub"><div class="stage on-dark"><img src="assets/cast-dud.svg" alt="Dud, the burnt-out bulb"></div><div class="body"><p>One of the dead bulbs from the gaps. Says it's fine. It is not fine.</p></div><div class="cap"><span style="color:#b7a48f">Dud</span><span class="label">The burnt-out bulb</span><a href="assets/cast-dud.svg" download>SVG</a></div></div>
+    <div class="tile sub"><div class="stage on-dark"><img src="assets/cast-spotty.svg" alt="Spotty, the namesake"></div><div class="body"><p>The lizard this is all named after. Shows up at the end and says nothing, because he's a lizard.</p></div><div class="cap"><span style="color:#4fd1c5">Spotty</span><span class="label">The namesake</span><a href="assets/cast-spotty.svg" download>SVG</a></div></div>
+    <div class="tile sub"><div class="stage on-dark"><img src="assets/cast-ping.svg" alt="Ping, the packet"></div><div class="body"><p>Carries things across the network and takes it very seriously.</p></div><div class="cap"><span style="color:#a68cf2">Ping</span><span class="label">The packet</span><a href="assets/cast-ping.svg" download>SVG</a></div></div>
+  </div>
+  <p class="label" style="margin-top:1rem">Dark backgrounds only · Watt always glows, Dud never does</p>
 </div></section>
 </main>
 
