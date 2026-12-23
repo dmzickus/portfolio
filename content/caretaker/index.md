@@ -42,6 +42,8 @@ timeline:
   text: Update checks now cover custom integrations and dashboard cards, each marked Safe, Read this first or Wait.
 - date: 2026-12
   text: The same check now covers apps, ESPHome devices, device firmware and Home Assistant itself, with an alert when a verdict changes.
+- date: 2026-12
+  text: The free check now finds automations and dashboards that point at things that no longer exist, shows known bugs in what you use, and suggests automations, groups and dashboard sections.
 ---
 
 Home Assistant breaks quietly. A device falls off the network, an update changes an integration, and you
@@ -79,6 +81,14 @@ between, and they can only make a verdict stricter, so a project can't talk its 
 about what changed, once per version, in a public list that everyone downloads whole. That way the check never has to
 say which projects someone has.
 
+**The free check also looks for what broke quietly.** It lists automations, scripts and dashboards that use a device or
+entity that no longer exists, and shows what got fixed or got worse since the last check. **Known problems** matches
+Home Assistant's public bug reports to the integrations someone uses, and counts how many people say it worked before
+an update. **Ideas** suggests what a setup is ready for and doesn't have yet: motion lights, leak alerts, a light group,
+one button for things that always get switched off together, a dashboard section for a forgotten room. All of it is
+plain rules on the owner's machine, with no AI and nothing sent. Each idea comes with YAML to paste or steps to follow, and Caretaker can
+be asked to build most of them, with the same approval as everything else.
+
 ## What went wrong / what I learned
 
 - My first rules for custom updates called two real ones Safe that weren't: their notes said "make sure to" do
@@ -98,6 +108,10 @@ say which projects someone has.
 - The update check couldn't see which apps need a newer Home Assistant. Home Assistant refuses the full app list to an
   app with normal rights, and my code read that as "no apps". Only a run on my real install showed it. It now asks for
   each app on its own instead of asking for more rights.
+- When Home Assistant didn't answer a question about backups, the check announced "No automatic backups" and took
+  points off. "I couldn't check" and "it's broken" are now two different answers.
+- The ideas left out half the lights in a house. Home Assistant can hide a light once it's in a group, and my
+  code took hidden to mean unwanted. Again, only a real install showed it.
 
 ## Next
 
