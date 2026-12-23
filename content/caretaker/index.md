@@ -40,6 +40,8 @@ timeline:
   text: Opened a free beta on the Home Assistant forum.
 - date: 2026-12
   text: Update checks now cover custom integrations and dashboard cards, each marked Safe, Read this first or Wait.
+- date: 2026-12
+  text: The same check now covers apps, ESPHome devices, device firmware and Home Assistant itself, with an alert when a verdict changes.
 ---
 
 Home Assistant breaks quietly. A device falls off the network, an update changes an integration, and you
@@ -70,7 +72,8 @@ On top of the loop: **safe updates** (each release's breaking changes matched ag
 fixes first, then the update with a backup and a health comparison afterwards), **hourly problem checks**
 that prepare a plan when something newly breaks, and a **chat** for questions and custom builds.
 
-**Custom integrations and cards** get their own check, and it's free: each waiting update is marked Safe, Read this
+**Every update** gets its own check, and it's free: custom integrations, cards, apps, ESPHome devices, device
+firmware and Home Assistant itself. Each waiting update is marked Safe, Read this
 first or Wait, with the reason. Plain code decides, on the owner's machine. It reads the notes of every version in
 between, and they can only make a verdict stricter, so a project can't talk its way to Safe. AI writes one sentence
 about what changed, once per version, in a public list that everyone downloads whole. That way the check never has to
@@ -92,9 +95,11 @@ say which projects someone has.
   placeholders, so a plan could target `light.Dylan_s_lamp` instead of `light.dylan_s_lamp`. Now there's one
   placeholder per person and the case is restored from context.
 - One apostrophe in the page's text broke every button. There's now a test that the page's script parses.
+- The update check couldn't see which apps need a newer Home Assistant. Home Assistant refuses the full app list to an
+  app with normal rights, and my code read that as "no apps". Only a run on my real install showed it. It now asks for
+  each app on its own instead of asking for more rights.
 
 ## Next
 
-- The same check for apps, ESPHome devices and device firmware
 - Payments, once the beta has shown it works
 - A dashboard card through HACS
