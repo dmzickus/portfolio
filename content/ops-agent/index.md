@@ -1,13 +1,13 @@
 ---
 title: Claude Ops Agent for the Homelab
 short_title: Homelab ops agent
-summary: A custom MCP server that lets Claude check on the homelab every morning, fix routine problems itself within
-  set limits, and email me a report of anything that needs a decision.
+summary: One locked-down control machine lets Claude manage five machines from a chat, check them every morning, and
+  warn my phone when something breaks, including when the control machine itself goes down.
 icon: 🤖
 highlights:
-- Custom Python MCP server, no root shell for the AI
-- Typed actions run by a separate root runner
-- Fixes routine issues, emails a 7 AM report
+- One custom MCP server controls five machines
+- Login checked twice, no open ports
+- Phone alerts, plus an outside check on the checker
 status: live
 area: homelab
 rank: 2
@@ -16,8 +16,9 @@ role: Solo; designed the server, the permission model and the policy it enforces
 stack:
 - Python
 - MCP
-- Docker socket proxy
+- SSH
 - systemd
+- Uptime Kuma
 - Cloudflare Tunnel
 - Cloudflare Access
 - Gmail
@@ -52,37 +53,61 @@ timeline:
   text: OMV share management (changes need my approval). The couch game box joins the daily scan.
 - date: 2026-11-25
   text: The game pipeline's held and quarantined items are now part of the daily check.
+- date: 2026-12-24
+  text: The media VM it ran on is gone, and version 1 with it. The replacement media server gets a simpler connector.
+- date: 2026-12-28
+  text: Version 2. One control VM reaches every machine over SSH, the daily report covers all of them, and Uptime Kuma
+    and an outside check send alerts to my phone.
 ---
-I wanted the homelab to tell me when something was wrong instead of me finding out when a roommate says the TV app is broken. I also didn't want to hand an AI a root shell. This project is the middle ground: Claude gets a purpose-built set of tools, and the server decides what those tools are allowed to do.
+I wanted the homelab to tell me when something was wrong instead of me finding out when a roommate says the TV app is broken. Now Claude checks five machines every morning, fixes what it's allowed to, and emails me what's left. I can also open a chat and ask it to fix something on any of them.
+
+This is the second version. The first one was built around never giving an AI a root shell. This one does give it a root shell, and I'll explain why.
 
 ## How it works
 
-The server is a small Python [MCP](https://modelcontextprotocol.io) server running in its own Docker stack on the media VM. Claude reaches it through a Cloudflare Tunnel, and Cloudflare Access with OAuth sits in front, so the endpoint isn't open to the internet.
+One small VM is the control machine. It runs a Python [MCP](https://modelcontextprotocol.io) server with five tools: list the machines, run a command, run a long command, check health, and read a service's logs. Each tool takes the name of a machine, and the server reaches it over SSH.
 
-It's split into three parts that don't trust each other:
-
-1. **A read-only view.** The MCP server runs as a non-root user with the host's root filesystem mounted read-only. Secret files are denied, and secret values are redacted from anything it returns. Docker access goes through a socket proxy that allows listing, logs, and restarts, and nothing else.
-2. **A collector.** A root cron job writes a host-state snapshot every 15 minutes (disk, memory, services, failed units). The MCP server only reads the file.
-3. **A root runner.** Anything that changes the system is a typed action: restart this allowlisted unit, edit this file (with a `.bak`), move this folder to the HDD, run this named job. Claude can only *queue* an action. A systemd path unit wakes the runner, which validates the action against a fixed schema and runs it. There is no "run this command" action.
-
-## Autonomy tiers
-
-The policy file on the server spells out what can happen without me:
-
-| Tier | Examples |
+| Layer | What it does |
 |---|---|
-| Automatic | Restart an unhealthy app container (Jellyfin only if nobody is watching), clear known caches, repair a broken cron line, silence a known-noisy error |
-| Maintenance window | Full system upgrades and reboot, Sundays at 5 AM |
-| Needs my OK | Share or permission changes, anything touching the VPN container, databases, the tunnel, or the ops stack itself |
+| Cloudflare Tunnel | Connects outward, so there are no open ports. |
+| Cloudflare Access | Requires my login before anything gets through. |
+| The server | Checks that login again on every request: signature, app, expiry and email. |
+| The guard | Refuses commands that look like a disaster, like formatting a disk or cutting off remote access. |
+| SSH key | Only works from the control machine's own address. |
 
-The morning report is written "fix first, report what's left." It lists what happened overnight, what it repaired, and the decisions it's waiting on.
+The control machine holds the key to everything else, so nothing public runs on it. Experiments go on a separate VM.
+
+The media server also keeps its own connector as a backup, because that's the one people notice when it breaks. Home Assistant has its own too. The Proxmox host isn't connected at all, since it's my roommate's.
+
+## Who watches the watcher
+
+Different problems get caught in different places:
+
+| What breaks | How I find out |
+|---|---|
+| An app, site or machine goes down | Uptime Kuma alerts my phone after about 5 minutes |
+| A failed service or a full disk | Scripts check inside each machine every 15 minutes and report to Uptime Kuma |
+| The control machine, its host or the internet | An outside service stops hearing from it and alerts me |
+| Backups, drive health, updates | The morning email |
+
+The morning run starts with one script that sums up every machine in about four seconds. Claude only digs deeper if something looks wrong, which keeps it cheap.
+
+## Why I gave up on "no root shell"
+
+In version 1, Claude could only queue typed actions from a list, and a separate root process checked and ran them. It was safer, and I still like the design. But every new ability meant changing code, and it only covered one machine. When that machine died, the agent went with it.
+
+Version 2 trades that safety for being useful on everything. The guard is a net for mistakes, not a sandbox, because root can get around a list of patterns. What makes me OK with it is that these machines hold things I can rebuild, the login is checked twice, and every command is logged.
+
+The daily run has tighter rules than I do in a chat. It can restart apps and start a backup, but it isn't allowed to reboot anything, install updates, delete data, or make anything public.
 
 ## What I learned
 
-- **The policy mattered more than the code.** Writing down where every stack lives, how containers are named, and where logs go made the whole homelab easier to reason about, for me as much as for the agent.
-- **Typed actions beat clever sandboxes.** A short list of verbs with validated arguments is easy to audit. Each new ability is a deliberate code change, not a prompt.
-- **Session length is a real problem.** The connector kept dropping because Access sessions and OAuth grants expired after 24 hours. I raised both through the Cloudflare API so the scheduled run doesn't silently fail.
+- **Check that the monitoring is monitoring.** Uptime Kuma had been running for four days before a full scan showed it had zero monitors set up. It looked healthy the whole time.
+- **Look for things that will break later.** The same scan found that three machines' Tailscale logins would have expired in June and dropped them off the network.
+- **Dead servers leave a mess.** The [couch game box](/couch-box/) was still trying to load games from the old media VM, and one job had been failing every 30 minutes.
+- **The policy mattered more than the code.** That was true in version 1 and still is. Writing down what should run where is what makes any of this possible to check.
 
 ## Next
 
-A dedicated monitoring Pi, so the same checks cover the Proxmox host, OPNsense, Home Assistant and the exit node, with a dead man's switch in case the agent itself stops reporting.
+- An off-site copy of the media server's backups, which still live on the same machine
+- Moving the couch box onto its own network

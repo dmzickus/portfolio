@@ -46,11 +46,11 @@ projects:
   - name: Homelab ops agent
     url: https://dylanzickus.com/ops-agent/
     when: Nov 2026 – present
-    sub: Python, MCP, Docker, Cloudflare Access
+    sub: Python, MCP, SSH, Cloudflare Access
     focus: [infra]
     bullets:
-      - Built an MCP server that lets Claude monitor and repair a Docker host through a read-only view and typed, allowlisted actions run by a separate root process.
-      - Runs a daily health check that fixes routine problems on its own and emails a report of anything that needs a decision, with autonomy limits set per action.
+      - Built an MCP server that lets Claude manage five Linux machines from one control VM over SSH, verifying the Cloudflare Access login on every request and blocking destructive commands.
+      - Runs a daily health check that fixes routine problems and emails what's left, backed by Uptime Kuma phone alerts and an outside heartbeat that covers the monitor itself.
   - name: Content management platform (CS3733)
     url: https://cs3733.stomberg.us/
     when: Mar – May 2026
