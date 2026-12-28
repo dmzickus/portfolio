@@ -60,6 +60,9 @@ timeline:
     or favorited is kept.
 - date: 2026-11
   text: Nightly generated "preshows" for Jellyfin cinema mode, with local trailers and vintage theater bumpers.
+- date: 2026-12
+  text: Rebuilt from a settings backup on an HP Z240 workstation after the media VM went away. Same addresses and accounts,
+    with a 1.2 TB budget and none of the trailers or preshows for now.
 ---
 The media server replaced streaming subscriptions for the apartment and a few family members. People request a movie or show from a web page, it shows up in Jellyfin a while later, and it plays on the living room Roku, phones, or laptops anywhere.
 
