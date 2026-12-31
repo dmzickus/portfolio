@@ -1,13 +1,13 @@
 ---
 title: Claude Ops Agent for the Homelab
 short_title: Homelab ops agent
-summary: One locked-down control machine lets Claude manage five machines from a chat, check them every morning, and
-  warn my phone when something breaks, including when the control machine itself goes down.
+summary: Five machines that restart what breaks by themselves, even with the internet out, and one locked-down control
+  machine that lets Claude handle the rest, check them every morning, and warn my phone.
 icon: 🤖
 highlights:
 - One custom MCP server controls five machines
 - Login checked twice, no open ports
-- Phone alerts, plus an outside check on the checker
+- Basic fixes run on each machine, with no AI or internet
 status: live
 area: homelab
 rank: 2
@@ -58,6 +58,9 @@ timeline:
 - date: 2026-12-28
   text: Version 2. One control VM reaches every machine over SSH, the daily report covers all of them, and Uptime Kuma
     and an outside check send alerts to my phone.
+- date: 2026-12-30
+  text: Every machine now fixes itself first. A small script restarts what stopped, Home Assistant power-cycles a frozen
+    server, and none of it needs AI or the internet.
 ---
 I wanted the homelab to tell me when something was wrong instead of me finding out when a roommate says the TV app is broken. Now Claude checks five machines every morning, fixes what it's allowed to, and emails me what's left. I can also open a chat and ask it to fix something on any of them.
 
@@ -92,22 +95,36 @@ Different problems get caught in different places:
 
 The morning run starts with one script that sums up every machine in about four seconds. Claude only digs deeper if something looks wrong, which keeps it cheap.
 
+## It fixes itself first
+
+Claude is no help if the internet is down, so the basics don't depend on it. Repairs happen in three layers:
+
+1. **Each machine.** A small Python script runs every five minutes. It restarts stopped services and containers, remounts drives, and reboots as a last resort. Every fix has a daily limit. When it runs out of tries, it stops and saves the logs.
+2. **The machines help each other.** If the media server stops answering for 20 minutes, Home Assistant cuts its smart plug and turns it back on. If Home Assistant hangs, the control machine restarts it.
+3. **Claude.** It reads what the scripts did and works on whatever they gave up on. The morning email lists both.
+
+To test it, I had the media server shut down and nobody touched it, with the 20-minute wait cut to one. Home Assistant power-cycled it, it was answering again 33 seconds after the power came back, and all ten apps came up.
+
+I thought about running a small AI model at home for this. The server has 8 GB of memory and no graphics card, and I trust a list of fixed rules with root more than I'd trust a tiny model.
+
+It can't fix everything. A dead drive, a dead router or a bad update still needs a person.
+
 ## Why I gave up on "no root shell"
 
 In version 1, Claude could only queue typed actions from a list, and a separate root process checked and ran them. It was safer, and I still like the design. But every new ability meant changing code, and it only covered one machine. When that machine died, the agent went with it.
 
 Version 2 trades that safety for being useful on everything. The guard is a net for mistakes, not a sandbox, because root can get around a list of patterns. What makes me OK with it is that these machines hold things I can rebuild, the login is checked twice, and every command is logged.
 
-The daily run has tighter rules than I do in a chat. It can restart apps and start a backup, but it isn't allowed to reboot anything, install updates, delete data, or make anything public.
+The daily run has tighter rules than I do in a chat. It can restart apps and start a backup. Rebooting is a last resort with its own conditions, and it isn't allowed to install updates, delete data, or make anything public.
 
 ## What I learned
 
 - **Check that the monitoring is monitoring.** Uptime Kuma had been running for four days before a full scan showed it had zero monitors set up. It looked healthy the whole time.
 - **Look for things that will break later.** The same scan found that three machines' Tailscale logins would have expired in June and dropped them off the network.
 - **Dead servers leave a mess.** The [couch game box](/couch-box/) was still trying to load games from the old media VM, and one job had been failing every 30 minutes.
+- **"No internet" and "no network" are different problems.** My first script would have kept restarting the VPN container during an outage, used up its daily tries, and had none left when the internet came back.
 - **The policy mattered more than the code.** That was true in version 1 and still is. Writing down what should run where is what makes any of this possible to check.
 
 ## Next
 
-- An off-site copy of the media server's backups, which still live on the same machine
 - Moving the couch box onto its own network
