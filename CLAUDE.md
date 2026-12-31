@@ -36,3 +36,9 @@ Then commit and push to `master`; GitHub Actions deploys it. Look at the changed
 - Dylan's chess opening trainer, an installable app (PWA) at dylanzickus.com/london/. Unlisted: not in nav, sitemap or robots-indexed.
 - Source: `build/london/` — `index.html` (UI), `data.js` (all lines; validate moves with chess.js before shipping), `sw.js`, manifest, icons. `build_london()` copies it and stamps `__V__` with a content hash, so any change is a new service-worker version and his installed copy shows an "Updated" toast.
 - He asked for updates to this app to be pushed straight from chat; no site preview needed unless the main site changes.
+
+## Start page demo (/dashboard-demo/)
+
+- `build/dashboard-demo/index.html`: a static copy of Dylan's private start page with made-up numbers. Unlisted (not in nav or sitemap), linked from the homelab page.
+- Keep it safe: no real numbers, no private links or names, nothing that fetches. Its Content-Security-Policy blocks connections; don't loosen it.
+- Update it by hand when the real page's layout changes.

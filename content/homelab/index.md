@@ -36,6 +36,8 @@ tags:
 - Raspberry Pi
 - Self-hosting
 links:
+- label: "Demo: my start page"
+  url: https://dylanzickus.com/dashboard-demo/
 - label: "Code: homelab configs"
   url: https://github.com/dmzickus/homelab
 - label: "Code: Home Assistant config"
@@ -68,6 +70,8 @@ timeline:
     public addresses.
 - date: 2026-12
   text: Two small VMs replace it on the Proxmox host. One monitors and manages every machine, the other is a playground.
+- date: 2026-12
+  text: One start page for everything, with live numbers from every machine. There's a [demo with made-up numbers](/dashboard-demo/).
 ---
 This is the platform everything else runs on: the [media server](/media-stack/), [music](/music-stack/), [photos](/immich/), the [couch game box](/couch-box/) and the [ops agent](/ops-agent/) that watches over all of it. It started as one Raspberry Pi in April 2026 and has been rebuilt three times since. After the latest rebuild, music and photos aren't back up yet.
 

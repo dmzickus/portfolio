@@ -726,6 +726,7 @@ def main():
     shutil.copy(STATIC / "CNAME", OUT / "CNAME")
     shutil.copy(STATIC / "brand" / "favicon.svg", OUT / "favicon.svg")
     shutil.copytree(BUILD / "brand", OUT / "brand", dirs_exist_ok=True)  # standalone brand-kit page at /brand/
+    shutil.copytree(BUILD / "dashboard-demo", OUT / "dashboard-demo", dirs_exist_ok=True)  # static start-page demo, made-up numbers, no connections
     build_london()
 
     build_home(site, projects)
