@@ -68,6 +68,7 @@ projects:
     bullets:
       - Migrated a Raspberry Pi media server to a Proxmox VM with Quick Sync passthrough and a pooled 4 TB array, now running 20+ containers for media, music and photos.
       - Segmented the network into five VLANs behind OPNsense; remote access via Tailscale and Cloudflare Tunnel, with encrypted restic backups.
+      - Built a media request app that acts only when an LLM and fixed rules agree on a match.
   - name: Embedded builds and smart home
     url: https://dylanzickus.com/esp-builds/
     when: Aug 2024 – present

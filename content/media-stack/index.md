@@ -63,13 +63,15 @@ timeline:
 - date: 2026-12
   text: Rebuilt from a settings backup on an HP Z240 workstation after the media VM went away. Same addresses and accounts,
     with a 1.2 TB budget and none of the trailers or preshows for now.
+- date: 2026-12
+  text: Requests can be typed in plain words on [Box Office](/box-office/), and 4K movies have their own library.
 ---
 The media server replaced streaming subscriptions for the apartment and a few family members. People request a movie or show from a web page, it shows up in Jellyfin a while later, and it plays on the living room Roku, phones, or laptops anywhere.
 
 ## The pieces
 
 - **Jellyfin** serves the library. It's containerized on the [homelab](/homelab/)'s media VM, with Intel Quick Sync passed through for hardware transcoding.
-- **Seerr** is the front door: anyone with an account can request something.
+- **Seerr** is the front door: anyone with an account can request something. [Box Office](/box-office/) is a second one I wrote, for asking in plain words.
 - **Sonarr and Radarr** manage the library. They pick a release that matches the quality rules, rename and file it, and keep the library tidy. Downloads and imports use hardlinks on one filesystem, so a finished download doesn't take up space twice.
 - **The download clients run inside a WireGuard container's network namespace.** They have no network path except the tunnel, so if the tunnel drops, they lose connectivity instead of leaking onto the home connection.
 - **Maintainerr** enforces the size budget (below).
